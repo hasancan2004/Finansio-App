@@ -63,7 +63,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       final info = await PackageInfo.fromPlatform();
       if (!mounted) return;
       setState(() {
-        _version = '${info.version} (Build ${info.buildNumber})';
+        // ✅ Sadece versiyon numarasını alıyoruz (örn: 1.0.0), Build kalabalığı kaldırıldı.
+        _version = info.version;
       });
     } catch (_) {
       if (!mounted) return;
@@ -377,7 +378,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           tooltip: "Ana Ekrana Dön",
           icon: const Icon(Icons.close, color: Colors.white),
           onPressed: () {
-            // ✅ Public metodu tetikliyoruz, böylece private değişken hatası biter ve menü kapanmaz
             bottomNavKey.currentState?.returnToHome();
           },
         ),
@@ -726,7 +726,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               Navigator.of(context).push(
                                 MaterialPageRoute(
                                     builder: (_) =>
-                                        const NotificationCaptureScreen()),
+                                    const NotificationCaptureScreen()),
                               );
                             },
                           ),
@@ -1028,11 +1028,38 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          _sectionHeader(
-                            theme: theme,
-                            icon: Icons.info_outline,
-                            title: "Hakkında",
-                            subtitle: "Finansio • Kişisel finans takibi",
+                          Row(
+                            children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(12),
+                                child: Image.asset(
+                                  'images/app_icon.png',
+                                  width: 42,
+                                  height: 42,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "Hakkında",
+                                      style: theme.textTheme.titleMedium?.copyWith(
+                                        fontWeight: FontWeight.w800,
+                                      ),
+                                    ),
+                                    Text(
+                                      "Finansio • Kişisel finans takibi",
+                                      style: theme.textTheme.bodySmall?.copyWith(
+                                        color: cs.onSurface.withOpacity(0.65),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
                           ),
                           const SizedBox(height: 12),
                           Text(

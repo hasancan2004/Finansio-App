@@ -158,14 +158,14 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     padding: const EdgeInsets.fromLTRB(22, 10, 12, 0),
                     child: Row(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.18),
-                            borderRadius: BorderRadius.circular(12),
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Image.asset(
+                            'images/app_icon.png',
+                            width: 34,
+                            height: 34,
+                            fit: BoxFit.cover,
                           ),
-                          child: const Icon(Icons.account_balance_wallet_rounded,
-                              color: Colors.white, size: 18),
                         ),
                         const SizedBox(width: 10),
                         const Text(
