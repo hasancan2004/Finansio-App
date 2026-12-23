@@ -1,76 +1,163 @@
+<div align="center">
+
+<img src="images/app_icon.png" alt="Finansio Logo" width="110" />
+
 # Finansio
 
-Finansio is a personal finance tracking application built with Flutter.
+**Offline-first personal finance, portfolio, and budget tracker built with Flutter.**
 
-The app allows users to manage income, expenses, budgets, recurring transactions and financial summaries locally on the device. It was developed with a focus on offline usage, maintainable architecture and a simple user experience.
+[![Flutter](https://img.shields.io/badge/Flutter-3.x-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.8+-0175C2?logo=dart&logoColor=white)](https://dart.dev)
+[![Riverpod](https://img.shields.io/badge/State-Riverpod-00A8E8)](https://riverpod.dev)
+[![Drift](https://img.shields.io/badge/Database-Drift%20%2F%20SQLite-003B57?logo=sqlite&logoColor=white)](https://drift.simonbinder.eu)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+</div>
+
+---
+
+## Overview
+
+**Finansio** is a privacy-focused, offline-first personal finance application built with Flutter. It brings income/expense tracking, multi-account wallets, budget alerts, saving goals, debt tracking, investment portfolio analytics, subscription management, and financial risk forecasting together in a clean Material 3 interface.
+
+All financial data stays **100% local on the device** in SQLite — no account registration, no ads, and no third-party tracking SDKs.
+
+---
 
 ## Features
 
-- Income and expense tracking
-- Budget management and budget limit notifications
-- Monthly financial summaries
-- Recurring transactions
-- Custom categories
-- PDF report generation
-- Daily and weekly local notifications
-- Light and dark theme support
-- Accent color customization
+- **Income & Expense Tracking** — Fast transaction entry with custom categories, notes, search, date-range filters, and period summaries (*This Month*, *Last Month*, *All Time*).
+- **Multi-Account & Wallet Management** — Track cash, bank accounts, credit cards, card limits, and inter-account transfers.
+- **Interactive Financial Reports** — Category distribution donut charts, category comparison bar charts, and multi-month income vs. expense trend graphs.
+- **Risk Score & Smart Insights** — Automated financial risk scoring (`0–100`), end-of-month cashflow projection, category spike detection, and actionable spending summaries.
+- **Investment Portfolio Tracking** — Monitor assets such as gold and currencies with cost basis, current valuation, allocation chart, and profit/loss calculation.
+- **Saving Goals (Kumbaralarım)** — Create financial goals with progress bars, remaining amounts, and estimated completion forecasts based on your saving pace.
+- **Debt & Receivable Ledger** — Track money you owe or are owed with due dates and one-tap *Paid* / *Collected* actions.
+- **Subscriptions & Recurring Payments** — Manage recurring bills and popular subscriptions (Netflix, Spotify, YouTube Premium, Amazon Prime, etc.) on daily, weekly, or monthly schedules.
+- **Automatic Transaction Capture (Android)** — Optional notification listener that detects banking/spending notifications and converts them into transactions.
+- **Budgets & Local Notifications** — Category budget limits with 80% warning and limit-exceeded alerts, daily reminders, and weekly financial summaries.
+- **Export & Backup** — Generate and share monthly PDF reports, export/import CSV files, and back up or restore your local database.
+- **Theme Customization** — System, Light, and Dark modes with selectable accent color palettes.
+
+---
 
 ## Screenshots
 
-<img width="250" alt="Home Screen" src="https://github.com/user-attachments/assets/d870a771-027f-4660-964d-7105ffa3b009" />
-<img width="250" alt="Categories" src="https://github.com/user-attachments/assets/b730fd93-e80e-4b75-a23c-e33ea5279995" />
-<img width="250" alt="Reports 1" src="https://github.com/user-attachments/assets/8f7d07e9-6616-4318-b747-4489f17db61f" />
-<img width="250" alt="Reports 2" src="https://github.com/user-attachments/assets/1e1a132c-4b1e-4580-b58b-36412bdb5e8e" />
-<img width="250" alt="Settings" src="https://github.com/user-attachments/assets/94ae67d6-0d2b-44d0-aa81-4fc435ab435d" />
+### Dashboard & Transactions
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/01_home_dashboard.png" width="230" alt="Home Dashboard" /><br /><sub><b>Home Dashboard</b></sub></td>
+    <td align="center"><img src="screenshots/02_transactions_list.png" width="230" alt="Transaction History" /><br /><sub><b>Transaction History</b></sub></td>
+    <td align="center"><img src="screenshots/03_add_transaction.png" width="230" alt="Add Transaction" /><br /><sub><b>Add Transaction</b></sub></td>
+  </tr>
+</table>
+
+### Reports, Risk Score & Trends
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/04_reports_overview.png" width="230" alt="Reports and Risk Score" /><br /><sub><b>Reports & Risk Score</b></sub></td>
+    <td align="center"><img src="screenshots/05_reports_categories.png" width="230" alt="Category Distribution" /><br /><sub><b>Category Breakdown</b></sub></td>
+    <td align="center"><img src="screenshots/06_reports_trends.png" width="230" alt="Monthly Trends" /><br /><sub><b>Monthly Trend & Insights</b></sub></td>
+  </tr>
+</table>
+
+### Portfolio, Saving Goals & Debts
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/07_portfolio_overview.png" width="230" alt="Portfolio Overview" /><br /><sub><b>Portfolio & P/L</b></sub></td>
+    <td align="center"><img src="screenshots/08_saving_goals.png" width="230" alt="Saving Goals" /><br /><sub><b>Saving Goals</b></sub></td>
+    <td align="center"><img src="screenshots/09_debts_receivables.png" width="230" alt="Debts and Receivables" /><br /><sub><b>Debts & Receivables</b></sub></td>
+  </tr>
+</table>
+
+### Subscriptions, Notifications & Appearance
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/10_subscriptions.png" width="230" alt="New Subscription" /><br /><sub><b>Subscriptions</b></sub></td>
+    <td align="center"><img src="screenshots/11_settings_notifications.png" width="230" alt="Auto Capture and Notifications" /><br /><sub><b>Auto-Capture & Alerts</b></sub></td>
+    <td align="center"><img src="screenshots/12_settings_appearance.png" width="230" alt="Theme and About" /><br /><sub><b>Theme & Accent Colors</b></sub></td>
+  </tr>
+</table>
+
+---
 
 ## Tech Stack
 
-- Flutter
-- Dart
-- Riverpod
-- sqflite
-- fl_chart
-- flutter_local_notifications
-- pdf
-- printing
+- **Framework:** Flutter & Dart (Material 3)
+- **State Management:** `flutter_riverpod` & `rxdart`
+- **Local Database:** `drift`, `drift_sqflite`, `sqlite3_flutter_libs`
+- **Charts & Visualization:** `fl_chart`
+- **Notifications & Scheduling:** `flutter_local_notifications`, `timezone`, `flutter_timezone`
+- **Reports & Data Portability:** `pdf`, `printing`, `file_picker`, `share_plus`, `open_filex`
+- **Preferences & Utilities:** `shared_preferences`, `intl`, `package_info_plus`
+
+---
 
 ## Architecture
 
-The project follows a Clean Architecture-inspired structure to keep business logic, data access and presentation responsibilities separated.
+The codebase follows a layered, Clean Architecture-inspired structure separating UI, state management, domain engines, and local persistence:
 
-Main areas include:
+```text
+lib/
+├── core/
+│   └── utils/                 # Shared formatting and text helpers
+├── data/
+│   ├── database/              # Drift SQLite schema, DAOs, and migrations
+│   └── services/              # PDF/CSV export, backup, notifications, price & SMS/notification capture
+├── domain/
+│   ├── engine/                # Risk score, cashflow forecast, spending analyzer, category predictor, recurring & goal engines
+│   └── models/                # Domain models (account, summary, filters)
+└── presentation/
+    ├── accounts/              # Wallets, bank accounts, credit cards & transfers
+    ├── budgets/               # Monthly category budgets
+    ├── debts/                 # Debt and receivable tracking
+    ├── onboarding/            # First-launch introduction flow
+    ├── portfolio/             # Asset & profit/loss tracking
+    ├── recurring/             # Recurring transaction rules
+    ├── reports/               # Charts, risk details, AI insights, weekly summary & category spikes
+    ├── saving_goals/          # Saving goals (Kumbaralarım)
+    ├── settings/              # Theme, notifications, categories, backup & privacy policy
+    ├── shared/                # Reusable theme surfaces and widgets
+    ├── subscriptions/         # Subscription management
+    └── transactions/          # Home dashboard, transaction list, search & filters
+```
 
-- Presentation
-- State management
-- Domain logic
-- Local data layer
-- Services
+---
 
-## Data Storage
+## Privacy & Offline-First Storage
 
-Finansio is designed as an offline-first application.
+- All records are stored locally on the device using **SQLite (Drift)**.
+- No ads, no analytics, and no third-party tracking SDKs.
+- See [PRIVACY_POLICY.md](PRIVACY_POLICY.md) for full details.
 
-Financial data is stored locally using SQLite, allowing the application to work without requiring a constant internet connection.
+---
 
-## Notifications
+## Getting Started
 
-The application uses local notifications for:
+```bash
+# Clone the repository
+git clone https://github.com/hasancan2004/Finansio-App.git
+cd Finansio-App
 
-- Budget limit warnings
-- Daily reminders
-- Weekly financial summaries
+# Install dependencies
+flutter pub get
 
-## Reports
+# Generate Drift database code (if modified)
+dart run build_runner build --delete-conflicting-outputs
 
-Users can generate PDF reports for selected periods and share or save them on the device.
+# Run the app
+flutter run
+```
+
+---
 
 ## Author
 
-Hasan Can Kula
-
+**Hasan Can Kula**  
 GitHub: [@hasancan2004](https://github.com/hasancan2004)
+
+---
 
 ## License
 
-This project is licensed under the MIT License.
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
